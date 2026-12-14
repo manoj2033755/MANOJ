@@ -1,0 +1,11 @@
+{
+  "name": "resource-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Campus resource sharing and student-to-student marketplace",
+  "scripts": {
+    "start": "bun server.js",
+    "seed": "bun seed.js"
+  }
+}

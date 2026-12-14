@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SUPER HEALTH</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f8fa;--panel:#fff;--text:#12212b;--muted:#6c7b85;--line:#dce6eb;--brand:#0f766e;--brand2:#115e59;--soft:#e8f5f3;--danger:#b42318;--warn:#9a6700;--ok:#177245;--shadow:0 12px 36px rgba(14,39,50,.08)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top left,#e8f8f5,transparent 32%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+a{text-decoration:none;color:inherit}.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}.sidebar{background:#0e272c;color:#eaf8f6;padding:22px 16px;position:sticky;top:0;height:100vh}
+.logo{font-size:22px;font-weight:800;display:flex;gap:10px;align-items:center;padding:8px 10px 24px}.logoIcon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#b8eee7;color:#0e272c;font-size:20px}
+.nav{display:flex;flex-direction:column;gap:6px}.nav button{background:transparent;border:0;color:#cfe1df;padding:12px;border-radius:10px;text-align:left;font:inherit;font-weight:600;cursor:pointer}.nav button.active,.nav button:hover{background:#173b42;color:#fff}
+.sideBottom{margin-top:auto;padding:14px 10px;font-size:11px;color:#9db6b4;line-height:1.5}.main{padding:24px;max-width:1500px;width:100%;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}.title h1{margin:0;font-size:28px;letter-spacing:-.7px}.title p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.userPill{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:12px;display:flex;gap:10px;align-items:center}.avatar{width:30px;height:30px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-weight:800;color:var(--brand)}
+.section{display:none}.section.active{display:block}.notice{background:#fff7e6;border:1px solid #f0dcaa;color:#6f5312;padding:11px 13px;border-radius:12px;font-size:12px;margin-bottom:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:17px}.card h2{margin:0 0 12px;font-size:16px}.metricLabel{font-size:12px;color:var(--muted);font-weight:600}.metricValue{font-size:27px;font-weight:800;margin-top:6px}.metricSub{font-size:11px;color:var(--muted);margin-top:2px}
+.formGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.full{grid-column:1/-1}label{font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:5px}
+input,select,textarea{width:100%;border:1px solid #cfdbe1;border-radius:10px;padding:10px 11px;background:#fff;color:var(--text);font:inherit;font-size:13px}textarea{min-height:100px;resize:vertical}
+.row{display:flex;gap:9px;flex-wrap:wrap}.btn{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}.primary{background:var(--brand);color:#fff}.secondary{background:var(--soft);color:var(--brand2)}.ghost{background:#f5f7f8;color:#40535d}.danger{background:#fff1f0;color:var(--danger)}
+.status{padding:10px 12px;border-radius:10px;font-size:12px;margin-top:10px}.status.ok{background:#eaf8f1;color:var(--ok)}.status.warn{background:#fff6df;color:var(--warn)}.status.alert{background:#fff0ef;color:var(--danger)}
+.chartWrap{height:290px}.foodGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.food{padding:12px;border:1px solid var(--line);border-radius:12px}.food b{display:block;margin-top:4px}
+.tableWrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:9px 8px;border-bottom:1px solid #edf1f3;text-align:left;white-space:nowrap}th{color:var(--muted)}
+.kicker{font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:800}.big{font-size:38px;font-weight:800;line-height:1}
+.ai{display:grid;grid-template-columns:1fr auto;gap:10px}.ai textarea{min-height:120px}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:22px 0}
+@media(max-width:1100px){.app{grid-template-columns:1fr}.sidebar{position:static;height:auto}.nav{flex-direction:row;overflow:auto}.sideBottom{display:none}.grid4{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}}
+@media(max-width:620px){.main{padding:14px}.topbar{align-items:flex-start}.grid4,.formGrid,.foodGrid{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.title h1{font-size:23px}.userPill{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="logo"><div class="logoIcon">♥</div>SUPER HEALTH</div>
+  <nav class="nav">
+    <button class="active" data-tab="dashboard">Dashboard</button>
+    <button data-tab="vitals">Vitals</button>
+    <button data-tab="symptoms">Symptoms</button>
+    <button data-tab="nutrition">Nutrition</button>
+    <button data-tab="assistant">AI Assistant</button>
+    <button data-tab="history">History</button>
+    <button data-tab="account">Account</button>
+  </nav>
+  <div class="sideBottom">Health tracking and educational support. Not a diagnostic device.</div>
+</aside>
+
+<main class="main">
+<div class="topbar">
+  <div class="title"><h1 id="pageTitle">Health Dashboard</h1><p id="pageSubtitle">Your personal health overview</p></div>
+  <div class="userPill"><div class="avatar" id="avatar">G</div><span id="userName">Guest</span></div>
+</div>
+
+<div class="notice"><b>Medical safety:</b> use validated devices for blood pressure, SpO₂ and other clinical measurements. This website records values and provides general health information; it does not diagnose illness.</div>
+
+<section id="dashboard" class="section active">
+  <div class="grid4">
+    <div class="card"><div class="metricLabel">BMI</div><div class="metricValue" id="dBMI">—</div><div class="metricSub" id="dBMIStatus">Enter height and weight</div></div>
+    <div class="card"><div class="metricLabel">Heart rate</div><div class="metricValue" id="dHR">—</div><div class="metricSub">beats/min</div></div>
+    <div class="card"><div class="metricLabel">Blood pressure</div><div class="metricValue" id="dBP">—</div><div class="metricSub">mmHg</div></div>
+    <div class="card"><div class="metricLabel">SpO₂</div><div class="metricValue" id="dSpO2">—</div><div class="metricSub">oxygen saturation</div></div>
+  </div>
+  <div style="height:16px"></div>
+  <div class="grid2">
+    <div class="card"><h2>Recent Trends</h2><div class="chartWrap"><canvas id="trendChart"></canvas></div></div>
+    <div class="card"><h2>Today’s Nutrition Estimate</h2>
+      <div class="foodGrid">
+        <div class="food"><span class="kicker">Calories</span><b id="dCalories">—</b><span class="metricSub">kcal/day estimate</span></div>
+        <div class="food"><span class="kicker">Protein</span><b id="dProtein">—</b><span class="metricSub">g/day general target</span></div>
+      </div>
+      <div id="dashboardStatus" class="status" style="display:none"></div>
+      <div style="margin-top:12px" class="row"><button class="btn primary" onclick="showTab('vitals')">Update health data</button><button class="btn secondary" onclick="showTab('assistant')">Ask AI</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="vitals" class="section">
+  <div class="grid2">
+    <div class="card">
+      <h2>Enter Health Measurements</h2>
+      <div class="formGrid">
+        <div><label>Age</label><input id="age" type="number" min="1" max="120"></div>
+        <div><label>Sex</label><select id="sex"><option value="male">Male</option><option value="female">Female</option></select></div>
+        <div><label>Height (cm)</label><input id="height" type="number" min="40" max="250"></div>
+        <div><label>Weight (kg)</label><input id="weight" type="number" min="2" max="500"></div>
+        <div><label>Heart rate (bpm)</label><input id="heartRate" type="number" min="20" max="250"></div>
+        <div><label>Breathing rate (breaths/min)</label><input id="breathing" type="number" min="5" max="80"></div>
+        <div><label>Systolic BP (mmHg)</label><input id="sys" type="number" min="50" max="260"></div>
+        <div><label>Diastolic BP (mmHg)</label><input id="dia" type="number" min="30" max="180"></div>
+        <div><label>SpO₂ (%)</label><input id="spo2" type="number" min="50" max="100"></div>
+        <div><label>Temperature (°C)</label><input id="temp" type="number" min="30" max="45" step=".1"></div>
+        <div class="full"><label>Symptoms / notes</label><textarea id="symptoms" placeholder="Example: mild headache, stomach discomfort, cold, fever..."></textarea></div>
+        <div class="full row"><button class="btn primary" onclick="calculateAll()">Calculate & update</button><button class="btn secondary" onclick="saveMeasurement()">Save measurement</button><button class="btn ghost" onclick="saveLocal()">Save draft locally</button></div>
+      </div>
+      <div class="metricSub" style="margin-top:12px">*Calorie and protein values are estimates and may not suit individual medical or dietary needs.</div>
+      <div id="vitalStatus" class="status" style="display:none"></div>
+    </div>
+    <div class="card"><h2>Measurement Snapshot</h2>
+      <div class="grid3">
+        <div><div class="kicker">BMI</div><div class="big" id="sBMI">—</div></div>
+        <div><div class="kicker">Calories</div><div class="big" id="sCalories">—</div></div>
+        <div><div class="kicker">Protein</div><div class="big" id="sProtein">—</div></div>
+      </div>
+      <div style="height:20px"></div>
+      <div class="chartWrap"><canvas id="vitalChart"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<section id="symptoms" class="section">
+  <div class="grid2">
+    <div class="card"><h2>Symptom Tracker</h2>
+      <div class="formGrid">
+        <label><input id="headache" type="checkbox"> Head pain / headache</label>
+        <label><input id="stomach" type="checkbox"> Stomach pain</label>
+        <label><input id="fever" type="checkbox"> Fever</label>
+        <label><input id="cold" type="checkbox"> Cold / cough</label>
+        <label><input id="bodyPain" type="checkbox"> Body pain</label>
+      </div>
+      <div style="margin-top:14px"><label>Details</label><textarea id="symptomDetails" placeholder="Describe when it started, how severe it feels, and anything that makes it better or worse."></textarea></div>
+      <div class="row" style="margin-top:12px"><button class="btn primary" onclick="mergeSymptoms()">Add to current health note</button><button class="btn secondary" onclick="showTab('assistant')">Ask AI about symptoms</button></div>
+      <p class="metricSub">This checklist records symptoms; it does not identify their cause.</p>
+    </div>
+    <div class="card"><h2>Safety Guidance</h2>
+      <div class="status alert">Seek emergency medical care for severe chest pain, severe difficulty breathing, fainting, new one-sided weakness, confusion, or severe bleeding.</div>
+      <div class="status warn" style="margin-top:10px">Persistent or worsening symptoms should be reviewed by a qualified healthcare professional.</div>
+    </div>
+  </div>
+</section>
+
+<section id="nutrition" class="section">
+  <div class="grid2">
+    <div class="card"><h2>Nutrition Planner</h2>
+      <div class="grid3">
+        <div><div class="kicker">Calories</div><div class="big" id="nCalories">—</div><div class="metricSub">kcal/day</div></div>
+        <div><div class="kicker">Protein</div><div class="big" id="nProtein">—</div><div class="metricSub">g/day</div></div>
+        <div><div class="kicker">BMI</div><div class="big" id="nBMI">—</div><div class="metricSub">kg/m²</div></div>
+      </div>
+      <div style="margin-top:18px"><label>Activity level</label><select id="activity" onchange="calculateAll()"><option value="1.2">Mostly sedentary</option><option value="1.375">Light activity</option><option value="1.55" selected>Moderate activity</option><option value="1.725">High activity</option><option value="1.9">Very high activity</option></select></div>
+    </div>
+    <div class="card"><h2>Food Groups</h2>
+      <div class="foodGrid">
+        <div class="food"><span class="kicker">Protein sources</span><b>Eggs, dal, beans, fish, chicken, curd</b></div>
+        <div class="food"><span class="kicker">Vitamin sources</span><b>Fruits, leafy vegetables, carrots, citrus foods</b></div>
+        <div class="food"><span class="kicker">Healthy carbohydrates</span><b>Rice, whole grains, oats, millet, potatoes</b></div>
+        <div class="food"><span class="kicker">Healthy fats</span><b>Nuts, seeds, fish, plant oils</b></div>
+      </div>
+      <p class="metricSub" style="margin-top:12px">Food examples are general educational suggestions. Individual needs can differ by age, health conditions, activity, allergies and dietary pattern.</p>
+    </div>
+  </div>
+</section>
+
+<section id="assistant" class="section">
+  <div class="card"><h2>SUPER HEALTH AI</h2>
+    <div class="ai"><textarea id="question" placeholder="Ask about your recorded measurements, nutrition, or symptoms..."></textarea><button class="btn primary" onclick="askAI()">Ask AI</button></div>
+    <div id="answer" style="margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fbfdfd;min-height:130px;white-space:pre-wrap">Your health-information answer will appear here.</div>
+    <p class="metricSub">AI output is general educational information, not a diagnosis or prescription.</p>
+  </div>
+</section>
+
+<section id="history" class="section">
+  <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2>Health History</h2><div class="row"><button class="btn secondary" onclick="loadHistory()">Refresh</button><button class="btn ghost" onclick="exportCSV()">Export CSV</button></div></div>
+    <div class="tableWrap"><table id="historyTable"><thead><tr><th>Date</th><th>Weight</th><th>BP</th><th>HR</th><th>SpO₂</th><th>Temp</th><th>Symptoms</th></tr></thead><tbody><tr><td colspan="7" style="padding:16px;color:#6c7b85">Login to use saved health history.</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section id="account" class="section">
+  <div class="grid2">
+    <div class="card"><h2>Account</h2>
+      <div class="formGrid">
+        <div class="full"><label>Name</label><input id="accountName"></div>
+        <div class="full"><label>Email</label><input id="accountEmail" type="email"></div>
+        <div class="full"><label>Password</label><input id="accountPassword" type="password" placeholder="8+ characters"></div>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="btn primary" onclick="register()">Create account</button><button class="btn secondary" onclick="login()">Login</button><button class="btn ghost" onclick="logout()">Logout</button></div>
+      <div id="accountStatus" class="status" style="display:none"></div>
+    </div>
+    <div class="card"><h2>Privacy & Security</h2>
+      <p class="metricSub">Health information is sensitive. The production version should use HTTPS, secure secrets, strong access controls, database encryption/backup practices, consent, data-minimization and a documented privacy policy appropriate to the deployment country.</p>
+      <p class="metricSub">The OpenAI API key must remain on the server. Never place it inside frontend JavaScript or commit it to source control.</p>
+    </div>
+  </div>
+</section>
+
+<footer>SUPER HEALTH v3 — health tracking, nutrition estimation and educational AI support.</footer>
+</main>
+</div>
+
+<script>
+let trendChart=null, vitalChart=null, history=[];
+const $ = id => document.getElementById(id);
+const num = id => { const v=$(id)?.value; return v===""||v==null?null:Number(v); };
+
+const pageMeta = {
+  dashboard:["Health Dashboard","Your personal health overview"],
+  vitals:["Vitals","Record and review measurements"],
+  symptoms:["Symptoms","Track symptoms and notes"],
+  nutrition:["Nutrition","Estimate calories and protein"],
+  assistant:["AI Assistant","General health-information support"],
+  history:["Health History","Review saved measurements"],
+  account:["Account","Profile, login and privacy"]
+};
+
+function showTab(tab){
+  document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===tab));
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+  $("pageTitle").textContent=pageMeta[tab][0]; $("pageSubtitle").textContent=pageMeta[tab][1];
+}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+
+function getPayload(){
+  return {
+    age:num("age"), sex:$("sex").value, height_cm:num("height"), weight_kg:num("weight"),
+    heart_rate_bpm:num("heartRate"), breathing_rate:num("breathing"), systolic:num("sys"), diastolic:num("dia"),
+    spo2:num("spo2"), temperature_c:num("temp"), symptoms:$("symptoms").value.trim()
+  };
+}
+function calcMetrics(){
+  const p=getPayload(); let bmi=null, calories=null, protein=null;
+  if(p.height_cm && p.weight_kg){
+    bmi = p.weight_kg / Math.pow(p.height_cm/100,2);
+    if(p.age){
+      const bmr = p.sex==="male" ? 10*p.weight_kg+6.25*p.height_cm-5*p.age+5 : 10*p.weight_kg+6.25*p.height_cm-5*p.age-161;
+      calories = Math.round(bmr * Number($("activity").value));
+    }
+    protein = Math.round(p.weight_kg*0.8);
+  }
+  return {p,bmi,calories,protein};
+}
+function bmiStatus(b){
+  if(!b) return "Enter height and weight";
+  if(b<18.5) return "Below adult BMI range";
+  if(b<25) return "Within adult BMI range";
+  if(b<30) return "Above adult BMI range";
+  return "30+ adult BMI";
+}
+function calculateAll(){
+  const {p,bmi,calories,protein}=calcMetrics();
+  $("dBMI").textContent=bmi?bmi.toFixed(1):"—"; $("dBMIStatus").textContent=bmiStatus(bmi);
+  $("dHR").textContent=p.heart_rate_bpm?`${p.heart_rate_bpm}`:"—";
+  $("dBP").textContent=(p.systolic&&p.diastolic)?`${p.systolic}/${p.diastolic}`:"—";
+  $("dSpO2").textContent=p.spo2?`${p.spo2}%`:"—";
+  $("dCalories").textContent=calories?calories:"—"; $("dProtein").textContent=protein?`${protein} g`:"—";
+  $("sBMI").textContent=bmi?bmi.toFixed(1):"—"; $("sCalories").textContent=calories?calories:"—"; $("sProtein").textContent=protein?`${protein} g`:"—";
+  $("nBMI").textContent=bmi?bmi.toFixed(1):"—"; $("nCalories").textContent=calories?calories:"—"; $("nProtein").textContent=protein?`${protein} g`:"—";
+  const warnings=[];
+  if(p.spo2!=null && p.spo2<92) warnings.push("SpO₂ is low and needs prompt assessment, especially with breathing difficulty.");
+  if(p.systolic!=null&&p.diastolic!=null&&(p.systolic>=180||p.diastolic>=120)) warnings.push("Blood pressure is very high; repeat correctly and seek urgent medical assessment.");
+  if(p.temperature_c!=null&&p.temperature_c>=39) warnings.push("High temperature recorded; consider medical assessment if severe or persistent.");
+  const box=$("dashboardStatus"); box.style.display="block"; box.className="status "+(warnings.length?"alert":"ok"); box.textContent=warnings.length?warnings.join(" "):"Values updated. Review trends rather than relying on one reading.";
+  localStorage.setItem("superHealthDraft",JSON.stringify({...p,activity:$("activity").value}));
+  drawCharts();
+}
+function fillFromPayload(p){
+  const map={age:p.age,height:p.height_cm,weight:p.weight_kg,heartRate:p.heart_rate_bpm,breathing:p.breathing_rate,sys:p.systolic,dia:p.diastolic,spo2:p.spo2,temp:p.temperature_c};
+  Object.entries(map).forEach(([id,v])=>{if(v!=null) $(id).value=v;});
+  if(p.sex) $("sex").value=p.sex; if(p.symptoms) $("symptoms").value=p.symptoms;
+}
+function saveLocal(){ localStorage.setItem("superHealthDraft",JSON.stringify({...getPayload(),activity:$("activity").value})); accountMessage("Draft saved in this browser.","ok"); }
+function loadLocal(){
+  try{const p=JSON.parse(localStorage.getItem("superHealthDraft")||"null");if(!p)return;fillFromPayload(p);if(p.activity)$("activity").value=p.activity;calculateAll();}catch{}
+}
+function mergeSymptoms(){
+  const arr=[]; if($("headache").checked)arr.push("headache"); if($("stomach").checked)arr.push("stomach pain"); if($("fever").checked)arr.push("fever"); if($("cold").checked)arr.push("cold/cough"); if($("bodyPain").checked)arr.push("body pain");
+  const detail=$("symptomDetails").value.trim(); $("symptoms").value=[arr.join(", "),detail].filter(Boolean).join(" — "); showTab("vitals"); calculateAll();
+}
+async function api(url,opt={}){const r=await fetch(url,{headers:{"Content-Type":"application/json"},...opt});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Request failed");return d}
+function accountMessage(msg,type="ok"){const e=$("accountStatus");e.style.display="block";e.className="status "+(type==="error"?"alert":"ok");e.textContent=msg}
+async function register(){try{const d=await api("/api/auth/register",{method:"POST",body:JSON.stringify({name:$("accountName").value,email:$("accountEmail").value,password:$("accountPassword").value})});setUser(d.user);accountMessage("Account created successfully.");await loadHistory()}catch(e){accountMessage(e.message,"error")}}
+async function login(){try{const d=await api("/api/auth/login",{method:"POST",body:JSON.stringify({email:$("accountEmail").value,password:$("accountPassword").value})});setUser(d.user);accountMessage("Login successful.");await loadHistory()}catch(e){accountMessage(e.message,"error")}}
+async function logout(){try{await api("/api/auth/logout",{method:"POST"});setUser(null);accountMessage("Logged out.")}catch(e){accountMessage(e.message,"error")}}
+function setUser(u){$("userName").textContent=u?u.name:"Guest";$("avatar").textContent=u?(u.name||"G").charAt(0).toUpperCase():"G";if(u){$("accountName").value=u.name||"";$("accountEmail").value=u.email||""}}
+async function saveMeasurement(){
+  try{calculateAll();const d=await api("/api/measurements",{method:"POST",body:JSON.stringify(getPayload())});accountMessage("Measurement saved to your account.");await loadHistory();showTab("history")}catch(e){accountMessage(e.message,"error");showTab("account")}
+}
+async function loadHistory(){
+  try{const d=await api("/api/measurements?limit=500");history=d.measurements||[];renderHistory();drawCharts()}catch{}
+}
+function renderHistory(){
+  const body=$("historyTable").querySelector("tbody");
+  if(!history.length){body.innerHTML='<tr><td colspan="7" style="padding:16px;color:#6c7b85">No saved measurements yet.</td></tr>';return}
+  body.innerHTML=history.slice().reverse().map(m=>`<tr><td>${new Date(m.recorded_at).toLocaleString()}</td><td>${m.weight_kg??"—"}</td><td>${m.systolic_mmhg&&m.diastolic_mmhg?m.systolic_mmhg+"/"+m.diastolic_mmhg:"—"}</td><td>${m.heart_rate_bpm??"—"}</td><td>${m.spo2_percent??"—"}</td><td>${m.temperature_c??"—"}</td><td>${(m.symptoms||"").slice(0,70)}</td></tr>`).join("");
+}
+function drawCharts(){
+  const labels=history.map(x=>new Date(x.recorded_at).toLocaleDateString());
+  const hr=history.map(x=>x.heart_rate_bpm), wt=history.map(x=>x.weight_kg), sp=history.map(x=>x.spo2_percent);
+  const config=(datasets)=>({type:"line",data:{labels,datasets},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom"}},scales:{y:{beginAtZero:false}}}});
+  if(window.Chart){
+    if(trendChart)trendChart.destroy(); trendChart=new Chart($("trendChart"),config([
+      {label:"Heart rate",data:hr,tension:.25,borderWidth:2,pointRadius:2},
+      {label:"Weight (kg)",data:wt,tension:.25,borderWidth:2,pointRadius:2}
+    ]));
+    if(vitalChart)vitalChart.destroy(); vitalChart=new Chart($("vitalChart"),config([
+      {label:"SpO₂ (%)",data:sp,tension:.25,borderWidth:2,pointRadius:2},
+      {label:"Heart rate",data:hr,tension:.25,borderWidth:2,pointRadius:2}
+    ]));
+  }
+}
+function exportCSV(){
+  if(!history.length){accountMessage("No history available to export.","error");return}
+  const head=["Date","Weight kg","Systolic","Diastolic","Heart rate","SpO2","Temperature C","Symptoms"];
+  const rows=history.map(m=>[new Date(m.recorded_at).toISOString(),m.weight_kg??"",m.systolic_mmhg??"",m.diastolic_mmhg??"",m.heart_rate_bpm??"",m.spo2_percent??"",m.temperature_c??"",`"${String(m.symptoms||"").replaceAll('"','""')}"`].join(","));
+  const blob=new Blob([[head.join(","),...rows].join("\n")],{type:"text/csv"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="super-health-history.csv";a.click();URL.revokeObjectURL(a.href);
+}
+async function askAI(){
+  const q=$("question").value.trim(); if(!q){$("answer").textContent="Please type a question.";return}
+  $("answer").textContent="Thinking...";
+  try{const d=await api("/api/health-assistant",{method:"POST",body:JSON.stringify({prompt:`User question: ${q}\n\nCurrent recorded data:\n${JSON.stringify(getPayload(),null,2)}`})});$("answer").textContent=d.answer}catch(e){$("answer").textContent=e.message}
+}
+(async()=>{loadLocal();try{const d=await api("/api/me");setUser(d.user);await loadHistory()}catch{}})();
+</script>
+</body>
+</html>
